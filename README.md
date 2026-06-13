@@ -1,266 +1,259 @@
-# 🚀 DecisionLens AI
+# DecisionLens AI
 
-## AI-Powered Decision Intelligence Platform
+## Overview
 
-DecisionLens AI is a full-stack AI SaaS application that transforms unstructured business conversations, meeting notes, stakeholder feedback, and operational discussions into actionable business intelligence.
+DecisionLens AI is an AI-powered decision intelligence platform designed to help individuals and organizations make better decisions through structured analysis, data-driven insights, and artificial intelligence. The platform enables users to evaluate alternatives, compare trade-offs, track decision outcomes, and gain AI-generated recommendations to support informed decision-making.
 
-The platform helps organizations identify risks, opportunities, recommendations, and key decision points automatically using Large Language Models (LLMs).
-
----
-
-## Business Problem
-
-Organizations generate large amounts of unstructured information through:
-
-- Team meetings
-- Stakeholder discussions
-- Customer feedback
-- Project reviews
-- Operational reports
-
-Decision-makers often spend significant time manually reviewing documents before taking action.
-
-This process is:
-
-- Time-consuming
-- Inconsistent
-- Difficult to scale
-- Prone to missed insights
-
-DecisionLens AI automates this process by transforming raw conversations into decision-ready intelligence.
-
----
-
-## Solution
-
-DecisionLens AI uses Artificial Intelligence to:
-
-✅ Analyze business conversations
-
-✅ Extract actionable insights
-
-✅ Identify risks and opportunities
-
-✅ Generate executive summaries
-
-✅ Highlight recommendations
-
-✅ Support data-driven decision making
+This project demonstrates full-stack software development, API integration, authentication, database management, and AI-assisted analytics using modern web technologies.
 
 ---
 
 ## Key Features
 
-### AI Insight Generation
-
-Automatically extracts:
-
-- Business risks
-- Strategic opportunities
-- Action items
-- Recommendations
-- Key discussion themes
-
-### Intelligent Decision Support
-
-Provides structured outputs that help executives and teams make informed decisions faster.
-
-### Secure Authentication
-
-- JWT Authentication
-- OAuth Integration
-
-### Modern SaaS Interface
-
-- Responsive UI
-- Interactive dashboards
-- User-friendly workflow
-
-### Scalable Architecture
-
-Dockerized deployment for production-ready scalability.
+* Secure user registration and authentication
+* AI-powered decision analysis and recommendations
+* Interactive dashboard for decision tracking
+* Analytics and reporting capabilities
+* Decision history management
+* Source and evidence tracking
+* Responsive user interface
+* RESTful API architecture
+* MongoDB data persistence
+* Automated backend testing
 
 ---
 
-## Tech Stack
+## Business Problem
 
-### Frontend
+Decision-making often involves evaluating multiple alternatives, risks, and outcomes. Many individuals and businesses struggle to organize information effectively, resulting in delayed or suboptimal decisions.
 
-- React
-- TypeScript
-- Tailwind CSS
-
-### Backend
-
-- FastAPI
-- Python
-
-### Database
-
-- PostgreSQL
-
-### Authentication
-
-- JWT
-- OAuth
-
-### AI Layer
-
-- Ollama
-- Large Language Models (LLMs)
-
-### DevOps
-
-- Docker
+DecisionLens AI addresses this challenge by providing a centralized platform that combines structured decision frameworks with AI-generated insights, enabling users to make more confident, transparent, and data-informed decisions.
 
 ---
 
 ## System Architecture
 
-Frontend (React + TypeScript)
-↓
-FastAPI Backend
-↓
-Authentication Layer (JWT/OAuth)
-↓
-PostgreSQL Database
-↓
-Ollama LLM Engine
-↓
-Decision Intelligence Output
+```text
+React Frontend
+      │
+      ▼
+ FastAPI Backend
+      │
+      ▼
+ MongoDB Database
+      │
+      ▼
+ AI Analysis Engine
+```
 
 ---
 
-## Real-World Impact
+## Technology Stack
 
-DecisionLens AI helps businesses:
+### Frontend
 
-- Reduce manual document review effort
-- Improve decision-making speed
-- Surface hidden risks earlier
-- Capture valuable business insights
-- Improve strategic planning
+* React.js
+* React Router
+* Axios
+* Tailwind CSS
+* JavaScript
 
-Example use cases:
+### Backend
 
-- Executive meetings
-- Business strategy sessions
-- Customer feedback analysis
-- Risk assessment reviews
-- Project governance reporting
+* Python
+* FastAPI
+* Uvicorn
+* Pydantic
+
+### Database
+
+* MongoDB
+
+### Testing
+
+* Pytest
+
+### Version Control
+
+* Git
+* GitHub
 
 ---
 
 ## Project Structure
 
 ```text
-DECISIONLENS_AI
+DecisionLens-AI/
 │
-├── backend
-│   ├── api
-│   ├── services
-│   ├── models
-│   └── database
+├── backend/
+│   ├── server.py
+│   ├── requirements.txt
+│   └── tests/
 │
-├── frontend
-│   ├── src
-│   ├── pages
-│   ├── components
-│   └── services
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── .env
 │
-├── tests
-├── uploads
-├── memory
+├── memory/
+├── uploads/
+├── test_reports/
+├── tests/
 └── README.md
 ```
 
-## Installation
+---
+
+## Installation and Setup
 
 ### Clone Repository
 
 ```bash
-git clone https://github.com/Ajanikehinde/DECISIONLENS_AI.git
+git clone https://github.com/YOUR_USERNAME/DecisionLens-AI.git
+cd DecisionLens-AI
 ```
 
-```bash
-cd DECISIONLENS_AI
-```
+---
 
 ### Backend Setup
 
 ```bash
-python -m venv .venv
-```
-
-```bash
-.venv\Scripts\activate
-```
-
-```bash
+cd backend
 pip install -r requirements.txt
+uvicorn server:app --reload
 ```
 
-```bash
-uvicorn app.main:app --reload
+Backend will be available at:
+
+```text
+http://127.0.0.1:8000
 ```
+
+---
 
 ### Frontend Setup
 
 ```bash
 cd frontend
-```
-
-```bash
 npm install
+npm start
 ```
 
-```bash
-npm run dev
-```
+Frontend will be available at:
 
----
-
-## Docker Deployment
-
-```bash
-docker compose up --build
+```text
+http://localhost:3000
 ```
 
 ---
 
-## Testing
+## Environment Variables
+
+### Frontend (.env)
+
+```env
+REACT_APP_BACKEND_URL=http://127.0.0.1:8000
+```
+
+### Backend (.env)
+
+```env
+MONGO_URL=your_mongodb_connection_string
+DB_NAME=decisionlens
+```
+
+---
+
+## Running Tests
+
+Execute backend tests:
 
 ```bash
 pytest
 ```
 
+Run specific test files:
+
+```bash
+pytest backend/tests/
+```
+
 ---
 
-## Skills Demonstrated
+## API Features
 
-- Full-Stack Development
-- Artificial Intelligence
-- Large Language Models (LLMs)
-- SaaS Development
-- FastAPI
-- React
-- PostgreSQL
-- Authentication & Security
-- Docker
-- REST API Development
-- System Design
-- Software Engineering
+The backend provides RESTful APIs for:
+
+* User registration
+* User authentication
+* Session management
+* Decision creation
+* Decision retrieval
+* Decision updates
+* Analytics generation
+* AI-powered recommendations
+
+---
+
+## Challenges Solved
+
+During development, several technical challenges were addressed:
+
+* Frontend-to-backend communication using REST APIs
+* Environment variable management
+* Authentication workflows
+* MongoDB integration and data persistence
+* API error handling
+* Automated testing implementation
+* React state management
+* Secure user session handling
+
+---
+
+## Lessons Learned
+
+This project provided hands-on experience with:
+
+* Building scalable full-stack applications
+* Designing RESTful APIs
+* Managing frontend and backend integration
+* Database schema design
+* Authentication and authorization
+* Software testing practices
+* Git version control workflows
+* Debugging production-style issues
 
 ---
 
 ## Future Enhancements
 
-- Multi-user collaboration
-- Advanced analytics dashboard
-- Cloud deployment on AWS
-- Enterprise role-based access control
-- AI-generated strategic recommendations
-- Decision history tracking
+Planned improvements include:
+
+* Advanced AI recommendation engine
+* Decision outcome prediction models
+* Multi-user collaboration
+* Team workspaces
+* Role-based access control
+* Cloud deployment
+* Real-time notifications
+* Exportable decision reports
+* Enhanced analytics dashboards
+
+---
+
+## Portfolio Highlights
+
+This project demonstrates practical skills in:
+
+* Full-Stack Development
+* Data Analytics
+* Software Engineering
+* API Development
+* Database Management
+* Artificial Intelligence Integration
+* Test-Driven Development
+* Git and GitHub Workflows
 
 ---
 
@@ -268,13 +261,16 @@ pytest
 
 ### Kehinde Azeez Ajani
 
-Data Scientist | AI Engineer | Machine Learning Engineer | Data Analyst
+Data Analyst | Data Scientist | Data Engineer | AI Enthusiast
 
-GitHub:
-https://github.com/Ajanikehinde
+GitHub: https://github.com/Ajanikehinde
+
+LinkedIn: https://www.linkedin.com/in/kehinde-azeez-ajani-88676416a
 
 ---
 
-## Project Highlight
+## License
 
-Built an AI-powered SaaS platform that converts unstructured business conversations into actionable decision intelligence using Ollama-powered LLMs, FastAPI, React, PostgreSQL, JWT/OAuth authentication, and Docker.
+This project is provided for educational, research, and portfolio purposes.
+
+Feel free to fork, explore, and contribute.
