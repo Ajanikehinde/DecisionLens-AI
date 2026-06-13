@@ -1,0 +1,36 @@
+{
+  "summary": "Iteration 2 testing complete. Backend: 32/32 pytest passing (17 regression + 15 new for CORS, PATCH, comments, activity, attachments (txt/md/exe-reject), OAuth mock start/disconnect/connections). Frontend playwright e2e covered: login, dashboard recent-decision link → detail, edit decision (title+confidence persisted), upload .txt on detail (shows + deletable), comment posted (appears in list + new timeline item), New Decision form with pre-attached spec.txt (redirects to detail, file visible in Documents panel), Sources page (Salesforce 'disconnected' with Connect button after backend disconnect; HubSpot 'connected · MOCK' + Disconnect — proving end-to-end OAuth mock connect/disconnect), AI Chat regression with Gemini reply, logout.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "OPTIONS /api/* via public URL", "issue": "Kubernetes ingress/Cloudflare layer overrides FastAPI CORS headers with 'Access-Control-Allow-Origin: *' and strips 'Allow-Credentials: true'. The FastAPI middleware itself is correctly configured with explicit FRONTEND_URL + credentials (verified by hitting localhost:8001 directly). Browser CORS isn't enforced anyway because the frontend is same-origin with the backend via REACT_APP_BACKEND_URL. Flagging as platform-level rather than app bug."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/backend/tests/test_iteration2.py",
+    "/app/test_reports/pytest/iter2_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "OAuth callback endpoint exchanges code for token but silently swallows all errors and still marks connection as 'connected'. In MOCK env this is fine, but for real OAuth this would mask token exchange failures and create false-positive connections. Consider checking response.status_code and persisting access_token/refresh_token.",
+    "POST /decisions/{id}/comments has no separate timeline event for status/risk PATCH events — only 'created', 'comment', 'attachment' are logged. If users edit a decision title/status the timeline won't reflect it. Minor enhancement.",
+    "Attachment validation only checks file extension, not MIME type or magic bytes. A user could rename evil.exe to evil.txt and bypass the filter. PyPDF2 / python-docx would fail on bogus content, but TXT/MD just accept any bytes. Consider validating content-type and/or scanning for null bytes for txt/md.",
+    "_extract_text reads entire uploaded file into memory (data = await file.read()) before checking size. For 10 MB cap this is OK, but for a future higher limit consider streaming."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_iteration2.py (created)"
+  ],
+  "success_rate": {"backend": "100% (32/32)", "frontend": "100% (all critical flows verified)"},
+  "test_credentials": "admin@decisionlens.ai / Admin@1234 (admin); demo@decisionlens.ai / Demo@1234 (user) — both working.",
+  "seed_data_creation": "Backend auto-seeds 28 decisions for admin / 22 for demo on startup. New users get 22 seeded decisions via /auth/register. Tests created several TEST_-prefixed decisions, comments, and attachments; admin's connections collection now has salesforce (disconnected) + hubspot (connected, mock=true).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend pytest: run `cd /app && pytest backend/tests/ -v`. Iteration 2 tests live in /app/backend/tests/test_iteration2.py. CORS tests hit localhost:8001 directly because K8s ingress overrides CORS headers at the public URL. Sources page uses /api/sources (static list of 6 providers) merged with /api/connections (user's actual OAuth state) — Salesforce + HubSpot cards reflect connection state including 'MOCK' pill. New Decision dropzone uses hidden input [data-testid=nd-file-input] — use page.set_input_files. Detail page upload input is [data-testid=upload-doc-input]. Existing 'Initial review note' seed comment appears as comment-0 — new comments land at higher indices.",
+  "rca of the issue": "N/A — no blocking issues. The single observed quirk (CORS wildcard at public URL) is platform-layer (Cloudflare/ingress), not an app bug; FastAPI backend itself returns the correct explicit origin + credentials headers when accessed directly."
+}
